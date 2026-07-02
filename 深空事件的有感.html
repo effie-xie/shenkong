@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深空事件的有感</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: #0a0a0f;
+    color: #d4d4dc;
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 2;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* 星空背景 */
+  .stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--duration) ease-in-out infinite;
+    animation-delay: var(--delay);
+    opacity: 0;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.5); }
+  }
+
+  /* 主容器 */
+  .main-container {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 32px 100px;
+  }
+
+  /* 顶部装饰线 */
+  .top-ornament {
+    text-align: center;
+    margin-bottom: 48px;
+    opacity: 0.6;
+  }
+
+  .top-ornament .line {
+    display: inline-block;
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #9b87f5, transparent);
+    vertical-align: middle;
+  }
+
+  .top-ornament .diamond {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #9b87f5;
+    transform: rotate(45deg);
+    margin: 0 16px;
+    vertical-align: middle;
+    box-shadow: 0 0 12px rgba(155, 135, 245, 0.6);
+  }
+
+  /* 标题区域 */
+  .header {
+    text-align: center;
+    margin-bottom: 64px;
+    position: relative;
+  }
+
+  .header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2.6em;
+    font-weight: 700;
+    background: linear-gradient(135deg, #e0d9ff 0%, #9b87f5 40%, #7c6ad6 70%, #b8a9ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .header .subtitle {
+    font-size: 0.9em;
+    color: #6b6b7b;
+    letter-spacing: 0.15em;
+    font-weight: 300;
+  }
+
+  .header::after {
+    content: '';
+    display: block;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #9b87f5, transparent);
+    margin: 28px auto 0;
+  }
+
+  /* 引言部分 */
+  .intro-block {
+    background: linear-gradient(135deg, rgba(155, 135, 245, 0.06), rgba(155, 135, 245, 0.02));
+    border-left: 3px solid #9b87f5;
+    padding: 28px 32px;
+    margin-bottom: 56px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.95em;
+    color: #b0b0c0;
+    position: relative;
+  }
+
+  .intro-block::before {
+    content: '❋';
+    position: absolute;
+    top: -16px;
+    left: 24px;
+    color: #9b87f5;
+    font-size: 1.4em;
+  }
+
+  /* 章节 */
+  .section {
+    margin-bottom: 52px;
+    position: relative;
+  }
+
+  .section-number {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 4em;
+    font-weight: 700;
+    color: rgba(155, 135, 245, 0.08);
+    position: absolute;
+    top: -32px;
+    left: -16px;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .section h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.5em;
+    font-weight: 600;
+    color: #e0d9ff;
+    margin-bottom: 20px;
+    letter-spacing: 0.04em;
+    position: relative;
+    display: inline-block;
+  }
+
+  .section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(155, 135, 245, 0.5), transparent);
+  }
+
+  .section p {
+    text-indent: 2em;
+    margin-bottom: 16px;
+    font-size: 1.02em;
+    color: #c4c4d4;
+    text-align: justify;
+  }
+
+  .section p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* 强调文字 */
+  .highlight {
+    color: #b8a9ff;
+    font-weight: 500;
+  }
+
+  /* 引用块 */
+  .quote-inline {
+    color: #e0d9ff;
+    border-bottom: 1px dashed rgba(155, 135, 245, 0.3);
+    padding: 0 2px;
+  }
+
+  /* 分隔符 */
+  .divider {
+    text-align: center;
+    margin: 48px 0;
+    opacity: 0.3;
+    letter-spacing: 0.3em;
+    color: #9b87f5;
+    font-size: 0.8em;
+  }
+
+  /* 结尾区域 */
+  .ending-block {
+    background: linear-gradient(135deg, rgba(155, 135, 245, 0.08), rgba(155, 135, 245, 0.03));
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-top: 56px;
+    text-align: center;
+    position: relative;
+    border: 1px solid rgba(155, 135, 245, 0.1);
+  }
+
+  .ending-block p {
+    text-indent: 0;
+    color: #d0c8f0;
+    font-size: 1.02em;
+    line-height: 2.2;
+  }
+
+  .ending-block .heart {
+    display: inline-block;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    color: #9b87f5;
+    font-size: 1.2em;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  .ending-block::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #9b87f5, transparent);
+  }
+
+  /* 底部 */
+  .footer {
+    text-align: center;
+    margin-top: 64px;
+    color: #4a4a5a;
+    font-size: 0.8em;
+    letter-spacing: 0.1em;
+  }
+
+  .footer .dots {
+    letter-spacing: 0.5em;
+    margin-bottom: 12px;
+    opacity: 0.4;
+  }
+
+  /* 响应式 */
+  @media (max-width: 600px) {
+    .main-container {
+      padding: 40px 20px 60px;
+    }
+
+    .header h1 {
+      font-size: 1.8em;
+    }
+
+    .section-number {
+      font-size: 2.8em;
+      top: -20px;
+      left: -8px;
+    }
+
+    .section h2 {
+      font-size: 1.25em;
+    }
+
+    .section p {
+      text-indent: 1.5em;
+      font-size: 0.95em;
+    }
+
+    .intro-block {
+      padding: 20px 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- 星空背景 -->
+<div class="stars-container" id="stars"></div>
+
+<!-- 主内容 -->
+<div class="main-container">
+
+  <!-- 顶部装饰 -->
+  <div class="top-ornament">
+    <span class="line"></span>
+    <span class="diamond"></span>
+    <span class="line"></span>
+  </div>
+
+  <!-- 标题 -->
+  <div class="header">
+    <h1>深空事件的有感</h1>
+    <div class="subtitle">—— 以理性之光照亮感性之海</div>
+  </div>
+
+  <!-- 引言 -->
+  <div class="intro-block">
+    <p style="text-indent:0;">
+      先介绍一下游戏史，作为深空开服玩家，21年PV出来时我未成年且住宿学校，很少接触乙游，知道的乙游仅仅有恋与制作人、光夜，不怎么玩游戏（因为技术拉），更多是看小说、喜欢防弹，嗯成分复杂…后续22年成年先玩了光夜，入坑5566，在23年时知道了深空，一直满怀期待入坑成为开服玩家。
+    </p>
+    <p style="text-indent:0; margin-top:12px;">
+      当然这些都无所谓，说了很多，其实也是为了铺垫后续想要说的——<span class="highlight">不管干什么，请用自己理性的态度去对待事情。我们可以感性，因为这个世界需要感情，但解决问题永远需要理性的思考，而非主观的理解。</span>
+    </p>
+  </div>
+
+  <!-- 第一章 -->
+  <div class="section">
+    <div class="section-number">01</div>
+    <h2>为何如此痛恨抬「第六位」</h2>
+
+    <p>在看到这个消息的时候，我很痛苦。我的第一想法是：所以呢，为何凭空出现了一个男主。</p>
+
+    <p>首先，这里我很想对无法再出现的角色讲一句——不好意思，我也在第一时刻被感性冲昏了头脑，做了曾经我最痛恨的事情：<span class="highlight">骂角色</span>。我一直秉持的态度信念是作品和创作出作品的人分离，无论在各个领域。而这个态度的前提是作品本身的价值观应该可以让我用朴素价值观接受。可能会有人揪着这点来讲，创作者有问题还能被原谅是我三观有问题。可我依旧想说，很多时候创作者是将所有美好品质赋予其作品（我在这里也讲了，是很多时候，我们不否认有将自己阴暗想法创作出来的人），即使作者本身有问题；若作品本身价值观就错了，那么我会一同抛弃。</p>
+
+    <p>所以，当第六位出来时，我被感性控制了一瞬间以后，我告诉自己：<span class="highlight">再等等</span>。我需要理性思考叠纸这么做是想干什么——打开市场、迎合市场、吸引不同审美的人等等。我想做到的是，即使我并不喜欢，但保持尊重就好。或许有吃这一款的呢？我们不能否认所有人的审美，<span class="highlight">每个人都有被选择的权利</span>。</p>
+
+    <p>但PV出来了，我担心的事确实发生了——他的文案确实不合适。这里不多说，因为每个人的感觉是不一样的，我敏感的点和大家敏感的点或许也有不同。</p>
+
+    <p>其次，女性或男性（我不是全性向，而只是担心被说只有女孩子恋爱脑或者其他）就算在现实真的谈恋爱，也不乏有很多别人不理解的、看不惯的地方。这是每个人的选择，只要不违法，不影响社会公共利益，我们应该做到<span class="highlight">不理解、但尊重</span>，做好自己觉得是对的就好。</p>
+
+    <p>最后，因为文案的不合适，在一定程度上及各个方面影响了公序良俗。我想叠纸应该也是意识到了这点，在公告也说的很清楚：<span class="quote-inline">"我们确实还没有完全准备好就将敖尹带到了大家面前""也没有给喜欢敖尹的玩家带来一个良好的初体验"</span>。因为制作组和公司的问题，最后的结果便是伤害两拨人。</p>
+
+    <p>其实我们痛恨的不过是一直以来<span class="highlight">"敬请期待"</span>，一直在<span class="highlight">"提心吊胆"</span>哪一天真的像所谓的舅舅党而言的增加好多新角色。哪怕在游戏策划初期、中期抬非1.0角色的两位男主期间透露有新角色，我想大家会更容易接受，因为一开始就可以决定是否要入坑，是否可以接受加入新男主，而不是所谓的空降。结合日常，放在综艺、放在团队里、放在各种场合，我们似乎都不太能接受空降，即使很优秀——<span class="highlight">这是人的本能</span>。这些所有问题，其实都暴露了叠纸内部并没有好好规划游戏发展、文案敏感度审核以及处理舆论问题低下等问题。这些所有，导致了原玩家的心寒、可接受新男主玩家体验感差的所有问题。</p>
+  </div>
+
+  <div class="divider">· · · ✦ · · ·</div>
+
+  <!-- 第二章 -->
+  <div class="section">
+    <div class="section-number">02</div>
+    <h2>是否涉及政治立场问题</h2>
+
+    <p>先不谈叠纸究竟有没有问题，首先我在这里真的很想说：<span class="highlight">不要再将比较文化带到游戏中了</span>。这里我其实想谈一下所谓的饭圈文化，其实和国人优绩主义、谁是第一等等其本质都是一样的。在夸奖、在贬低，我们总要拿一样东西比过了，那就是好的或者坏的，我或者我喜欢的东西就是好的或者坏的。这或许也是深空社区戾气过重的原因。</p>
+
+    <p>在看到问题时，我们更应该做的是<span class="highlight">找为什么</span>，而不是这就是有错。这并不是为其问题开脱，出了事最应该要做的是解决不是指责，问责是后续的事。我们太多时候把问责提到前面了，这才造成了很多矛盾纠纷。</p>
+
+    <p>他的文案一定有问题——是审核不敏感、人员消极怠工或故意为之，都是找到问题让其整改，最后追责。有时我们也要明白，叠纸是个公司，里面的员工也是拿钱办事。商人思维大多时候被我们诟病，但我们也要逐渐有自己的认识，觉得已经越来越商业化，可以选择不去玩，因为<span class="highlight">选择权其实一直都在我们手中</span>。而一个公司，需要有商业头脑，也需要保持初心。现在叠纸已经意识到了玩家在何处不满以及给了承诺，我们真的不要再中译中或者阴谋论了。有担心它再次出幺蛾子的，我也想说，其实我们生活处处都在面对不可预计的问题，我们不能要求所有东西都一成不变，<span class="highlight">能解决问题才是最重要的</span>。</p>
+
+    <p>叠纸是否真的政治立场有瑕疵，<span class="highlight">我相信国家，相信央妈</span>。媒体可以帮忙发声，可以对其产稿子，但不要拿着他们就直接扣帽子。其实少一点政治立场有问题的，反而对国家有好处不是吗？我们也不要随意评判各种来源的消息——是真的那我们可淡然接受，是假的我们提前心里有底。在这个信息快速传播的时代，我们应该多去了解全部事情，不要随时下定论。</p>
+  </div>
+
+  <div class="divider">· · · ✦ · · ·</div>
+
+  <!-- 第三章 -->
+  <div class="section">
+    <div class="section-number">03</div>
+    <h2>真的不相信了，要退游怎么办</h2>
+
+    <p>最后这点是我想对所有夫人们讲的——<span class="highlight">我想爱自己是男主愿意看到的，也是我们选择玩乙游的意义</span>。无论是否继续相信或不相信、停氪或者继续氪、开始玩或退游，亲爱的女孩们，这是我们的权利。</p>
+
+    <p>爱自己也包括与自己的执念和解；爱自己也包括相信即使不进游戏，男主也是陪在自己身边——哪有那么多规矩不能卸载游戏喜欢男主呢；爱自己也包括不被为他花了多少钱、这些钱打水漂了就是不爱男主了所束缚……</p>
+
+    <p>我想男主们带给女孩们的，应该是在面对任何复杂环境、问题时可以通过思考解决处理问题、微笑面对世界的能力。想起他们对我们讲的话，如何鼓励我们继续面对人生——<span class="highlight">我想这样，他们在另一个次元，也会很欣慰吧</span> <span class="heart">🥹</span></p>
+  </div>
+
+  <!-- 结尾 -->
+  <div class="ending-block">
+    <p>
+      不管干什么<br>
+      请用自己<span class="highlight">理性</span>的态度去对待事情<br>
+      我们可以感性，因为这个世界需要感情<br>
+      但解决问题永远需要<span class="highlight">理性的思考</span><br>
+      而非主观的理解
+    </p>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer">
+    <div class="dots">· · · ✦ · · ·</div>
+    <div>2026 · 深空事件有感</div>
+  </div>
+
+</div>
+
+<script>
+  // 生成星空背景
+  const starsContainer = document.getElementById('stars');
+  const starCount = 120;
+
+  for (let i = 0; i < starCount; i++) {
+    const star = document.createElement('div');
+    star.classList.add('star');
+
+    const size = Math.random() * 2.5 + 0.8;
+    const x = Math.random() * 100;
+    const y = Math.random() * 100;
+    const duration = Math.random() * 3 + 2;
+    const delay = Math.random() * 4;
+
+    star.style.width = size + 'px';
+    star.style.height = size + 'px';
+    star.style.left = x + '%';
+    star.style.top = y + '%';
+    star.style.setProperty('--duration', duration + 's');
+    star.style.setProperty('--delay', delay + 's');
+
+    starsContainer.appendChild(star);
+  }
+</script>
+
+</body>
+</html>
